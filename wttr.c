@@ -147,6 +147,12 @@ static void setup_content(void)
 {
     unsigned char i;
 
+    /* The font has characters from 0x80 on. SymbOS 4.1 shows these as '?',
+     * unless bit 7 of the first font byte is set. In SymbOS 4.0 this byte is
+     * only the height, so the bit has to stay 0 there. */
+    if (_symversion >= 41)
+        wt_font[0] |= 0x80;
+
     ctl[0].value = 0;
     ctl[0].type = C_AREA;
     ctl[0].bank = -1;
